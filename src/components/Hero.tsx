@@ -143,6 +143,8 @@ export default function Hero() {
 
       <div className="hero__aside">
         <p className="hero__spec" data-intro>
+          <span>Empresa</span>
+          <b>{profile.company.name}</b>
           <span>Foco</span>
           <b>{profile.focus}</b>
           <span>Atua</span>

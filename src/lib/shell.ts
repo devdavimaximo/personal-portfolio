@@ -42,8 +42,19 @@ const COMMANDS: Record<string, { help?: string; run: (args: string[]) => Reply }
       lines: [
         o(profile.name, 'accent'),
         o(`${profile.role} com foco em ${profile.focus}.`),
+        o(`Empresa: ${profile.company.name} · CNPJ ${profile.company.cnpj}`),
         o('Construo APIs, regras de negócio e dados que não se perdem. E subo até a interface quando precisa.'),
         o(`${profile.location} · UTC−3`, 'dim'),
+      ],
+    }),
+  },
+  empresa: {
+    help: 'razão social e CNPJ',
+    run: () => ({
+      lines: [
+        o(profile.company.name, 'accent'),
+        o(`CNPJ ${profile.company.cnpj}`),
+        o('Desenvolvimento de software sob medida, com contrato e nota fiscal.', 'dim'),
       ],
     }),
   },
@@ -150,6 +161,7 @@ const INTENTS: [RegExp, string][] = [
   [/\b(curriculo|curriculum|resume|cv\b)/, 'cv'],
   [/\b(whats|zap|celular|telefone)/, 'whatsapp'],
   [/\b(contrat|orcament|freela|vaga|hire|job|proposta)/, 'sudo contratar'],
+  [/\b(cnpj|empresa|ltda|razao social|nota fiscal)/, 'empresa'],
   [/\b(contat|email|e-mail|falar|conversar|whats|linkedin|github|chamar)/, 'contato'],
   [/\b(no ar|online|ao vivo|link|demo|produc)/, 'live'],
   [/\b(projet|case|portfol|trabalho)/, 'cases'],

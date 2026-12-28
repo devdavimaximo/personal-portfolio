@@ -23,6 +23,16 @@ const person = {
   sameAs,
 };
 
+const company = {
+  '@type': 'Organization',
+  '@id': `${SITE}/#empresa`,
+  name: profile.company.name,
+  legalName: profile.company.name,
+  taxID: profile.company.cnpj,
+  url: `${SITE}/`,
+  founder: { '@id': `${SITE}/#davi` },
+};
+
 const css = `
 :root{--ink:#09090b;--ink-3:#17171c;--bone:#ece8e1;--bone-2:rgba(236,232,225,.64);--bone-3:rgba(236,232,225,.4);--line:rgba(236,232,225,.11);--accent:#9d8cff;color-scheme:dark}
 *{box-sizing:border-box}html{background:var(--ink)}
@@ -86,6 +96,7 @@ ${body}
 <a href="/">${esc(profile.name)}</a>
 ${profile.links.map((l) => `<a href="${l.href.startsWith('http') ? l.href : '/' + l.href}">${esc(l.label)}</a>`).join('\n')}
 <a href="mailto:${profile.email}">${profile.email}</a>
+<span>${esc(profile.company.name)} · CNPJ ${profile.company.cnpj}</span>
 </footer>
 </main>
 </body>
@@ -125,6 +136,7 @@ ${w.privacy ? `<p class="note">${esc(w.privacy)}</p>` : ''}
       jsonLd: {
         '@graph': [
           person,
+          company,
           {
             '@type': 'CreativeWork',
             name: w.name,
@@ -153,6 +165,8 @@ ${w.privacy ? `<p class="note">${esc(w.privacy)}</p>` : ''}
 }
 
 const en: Record<string, { kind: string; summary: string }> = {
+  'tarte-mezeria': { kind: 'Website + management system for a fine-sweets atelier', summary: 'Taking a wedding and events atelier off paper: digital recipes with cost and margin, box labels, delivery manifests and production orders in print, plus sales funnel, calendar, inventory and finance. Contracted, delivered in modules.' },
+  ivales: { kind: 'Website + own mobile app for Igreja dos Vales', summary: 'A church with over 3,000 members in southern Brazil. Solo development of the new website and of the iPhone and Android app that replaces a third-party one, on a shared API. Both are ready and in final approval.' },
   beemov: { kind: 'Multi-tenant ERP + POS SaaS for the beverage market', summary: 'One system serving many stores and distributors, each with isolated data: fast POS sales, margin control, inventory, purchasing and a business dashboard. CI runs 680+ tests before every deploy.' },
   'metup-crm': { kind: 'Sales operating system', summary: 'Runs the whole sales machine (prospecting, calls, follow-ups, meetings, proposals) with the funnel as its backbone, an idempotent ingestion API and outbound events for automations.' },
   confraria: { kind: 'Custom ERP + POS for a liquor store', summary: 'Barcode POS with cash, PIX and card, cash register sessions, inventory, suppliers and reports, replacing a rented legacy system.' },
@@ -172,14 +186,14 @@ function enPage() {
 <h1>Davi Maximo Quoos</h1>
 <p class="kind">Full-stack developer · C# / .NET back-end</p>
 <p>I write the part of software nobody sees. And it's the part that can't go down.</p>
-<p>${esc(description)} I ship production systems running on real customer data: multi-tenant ERP + POS SaaS, a sales CRM, daycare management and multi-unit finance.</p>
+<p>${esc(description)} I work through my own company, ${esc(profile.company.name)}, and ship production systems running on real customer data: multi-tenant ERP + POS SaaS, a sales CRM, daycare management and multi-unit finance.</p>
 <h2>Stack</h2>
 <ul class="tags mono">${marquee.map((s) => `<li>${esc(s)}</li>`).join('')}<li>Clean Architecture</li><li>DDD</li><li>CQRS</li></ul>
 <h2>Selected work</h2>
 <ul class="cases">${works
     .map((w) => `<li><a href="/cases/${w.id}/" hreflang="pt-BR"><b>${esc(w.name)}</b></a> · ${esc(en[w.id]?.kind ?? w.kind)}<br />${esc(en[w.id]?.summary ?? '')}${w.links?.[0] ? ` <a href="${w.links[0].href}" rel="noopener">${esc(w.links[0].label)} ↗</a>` : ''}</li>`)
     .join('')}</ul>
-<p class="note">Production systems hold real customer data, so they have no public link. Happy to demo them on a call.</p>
+<p class="note">Projects without a link either hold real customer data or are about to launch. Happy to demo them on a call.</p>
 <h2>Contact</h2>
 <p><a href="mailto:${profile.email}">${profile.email}</a> · <a href="/">Interactive portfolio (WebGL) →</a></p>`;
 
@@ -198,6 +212,7 @@ function enPage() {
             description,
             knowsAbout: [...marquee, 'Clean Architecture', 'Domain-Driven Design', 'CQRS'],
           },
+          company,
           { '@type': 'ProfilePage', url: `${SITE}/en/`, inLanguage: 'en', mainEntity: { '@id': `${SITE}/#davi` } },
         ],
       },

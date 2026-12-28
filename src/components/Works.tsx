@@ -123,7 +123,7 @@ function Row({ work, open, onToggle, onHover }: { work: Work; open: boolean; onT
         </span>
         <span className="work__name">
           {work.name}
-          <span className={work.links ? 'work__tag is-live' : 'work__tag'}>{work.links ? '↗ link' : '● privado'}</span>
+          <span className={work.links ? 'work__tag is-live' : 'work__tag'}>{work.links ? '↗ link' : work.soon ? '◌ em breve' : '● privado'}</span>
         </span>
         <span className="work__kind">{work.kind}</span>
         <span className="work__year">{work.year}</span>
@@ -148,7 +148,7 @@ function Row({ work, open, onToggle, onHover }: { work: Work; open: boolean; onT
             </p>
             {work.privacy && (
               <p className="work__privacy" data-d>
-                <b>Por que não tem link?</b> {work.privacy}
+                <b>{work.soon ? 'Quando entra no ar?' : 'Por que não tem link?'}</b> {work.privacy}
               </p>
             )}
             {work.links && (

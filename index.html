@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Davi Maximo Quoos | Desenvolvedor Fullstack e Backend C# / .NET</title>
-    <meta name="description" content="Davi Maximo Quoos (Dev Davi Maximo), desenvolvedor fullstack com foco em backend C# / .NET e React. APIs ASP.NET Core, Clean Architecture, PostgreSQL e SaaS em produção. Portfólio, cases e contato." />
+    <meta name="description" content="Davi Maximo Quoos (Dev Davi Maximo), desenvolvedor fullstack com foco em backend C# / .NET e React. Sistemas, sites e aplicativos sob medida pela Davi Maximo Quoos LTDA. Portfólio, cases e contato." />
     <meta name="author" content="Davi Maximo Quoos" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://davi.metup.com.br/" />
@@ -49,12 +49,25 @@
             "email": "mailto:devdavimaximo@gmail.com",
             "nationality": { "@type": "Country", "name": "Brasil" },
             "address": { "@type": "PostalAddress", "addressCountry": "BR" },
-            "worksFor": { "@type": "Organization", "name": "Metup", "url": "https://metup.com.br" },
+            "worksFor": [
+              { "@id": "https://davi.metup.com.br/#empresa" },
+              { "@type": "Organization", "name": "Metup", "url": "https://metup.com.br" }
+            ],
             "knowsAbout": ["C#", ".NET", "ASP.NET Core", "Entity Framework Core", "PostgreSQL", "Clean Architecture", "Domain-Driven Design", "CQRS", "Docker", "React", "TypeScript", "Three.js", "GSAP", "SaaS multi-tenant"],
             "sameAs": [
               "https://github.com/devdavimaximo",
               "https://www.linkedin.com/in/davimaximoquoos"
             ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://davi.metup.com.br/#empresa",
+            "name": "Davi Maximo Quoos LTDA",
+            "legalName": "Davi Maximo Quoos LTDA",
+            "taxID": "70.010.551/0001-11",
+            "url": "https://davi.metup.com.br/",
+            "email": "mailto:devdavimaximo@gmail.com",
+            "founder": { "@id": "https://davi.metup.com.br/#davi" }
           },
           {
             "@type": "ProfilePage",
@@ -94,6 +107,8 @@
       <p>Desenvolvedor fullstack com foco em backend C# / .NET. APIs ASP.NET Core, Clean Architecture, EF Core, PostgreSQL, React, TypeScript e Three.js.</p>
       <h2>Cases</h2>
       <ul>
+        <li><a href="cases/tarte-mezeria/">Tarte Mezeria</a>: site e sistema de gestão para ateliê de doces finos</li>
+        <li><a href="cases/ivales/">iVales</a>: site e aplicativo próprio da Igreja dos Vales</li>
         <li><a href="cases/beemov/">Beemov</a>: SaaS de ERP + PDV multi-tenant para o mercado de bebidas</li>
         <li><a href="cases/metup-crm/">Metup CRM</a>: sistema operacional comercial</li>
         <li><a href="cases/confraria/">Confraria</a>: ERP + PDV sob medida para loja de bebidas</li>
@@ -107,6 +122,7 @@
       <p><a href="en/">English version</a></p>
       <h2>Contato</h2>
       <p><a href="mailto:devdavimaximo@gmail.com">devdavimaximo@gmail.com</a> · <a href="https://github.com/devdavimaximo">GitHub</a> · <a href="https://www.linkedin.com/in/davimaximoquoos">LinkedIn</a> · <a href="media/Davi_Maximo_Quoos_-_Curriculo_2026.pdf">Currículo</a></p>
+      <p>Davi Maximo Quoos LTDA · CNPJ 70.010.551/0001-11</p>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

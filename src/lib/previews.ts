@@ -47,6 +47,83 @@ const funnel: Draw = (ctx, w, h, t) => {
   });
 };
 
+/** Tarte Mezeria: as etiquetas de uma entrega saindo da impressora térmica, caixa X de Y */
+const label: Draw = (ctx, w, h, t) => {
+  const boxes = 6;
+  const step = 1.6;
+  const n = Math.floor(t / step) % boxes;
+  const k = ease(((t % step) / step) * 1.8);
+  const lw = Math.min(236, w - 60);
+  const lh = Math.min(132, h - 90);
+  const x = (w - lw) / 2;
+  const slot = 40;
+  const y = slot + 8 - (1 - k) * lh;
+  ctx.font = `10px ${MONO}`;
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = MUTE;
+  ctx.fillText('impressora térmica', x, slot - 14);
+  // o papel só aparece abaixo da fenda
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, slot, w, h - slot);
+  ctx.clip();
+  ctx.fillStyle = BONE;
+  ctx.fillRect(x, y, lw, lh);
+  ctx.fillStyle = '#17171C';
+  ctx.fillText('ENTREGA · CASAMENTO', x + 16, y + 26);
+  ctx.font = `500 30px ${MONO}`;
+  ctx.fillText(`caixa ${n + 1}/${boxes}`, x + 16, y + 68);
+  // conteúdo da caixa: uma bandeja de docinhos
+  for (let i = 0; i < 12; i++) {
+    ctx.beginPath();
+    ctx.arc(x + 22 + i * ((lw - 44) / 11), y + lh - 26, 5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+  ctx.fillStyle = ACCENT;
+  ctx.fillRect(x - 12, slot - 1, lw + 24, 2);
+  // as caixas já etiquetadas
+  const sq = 12;
+  const x0 = (w - boxes * (sq + 8) + 8) / 2;
+  for (let i = 0; i < boxes; i++) {
+    ctx.fillStyle = i <= n ? ACCENT : FAINT;
+    ctx.fillRect(x0 + i * (sq + 8), h - 30, sq, sq);
+  }
+};
+
+/** iVales: os degraus formam um vale, o vale vira casa */
+const valley: Draw = (ctx, w, h, t) => {
+  const cols = 11;
+  const rows = 6;
+  const mid = (cols - 1) / 2;
+  const sq = Math.min((w - 48) / cols, (h - 74) / (rows + 1));
+  const x0 = (w - sq * cols) / 2;
+  const base = h - 38;
+  const phase = (t % 8) / 8;
+  // 0 = vale, 1 = telhado; para um instante em cada forma
+  const k = phase < 0.5 ? ease((phase - 0.2) * 5) : 1 - ease((phase - 0.75) * 5);
+  for (let c = 0; c < cols; c++) {
+    const d = Math.abs(c - mid);
+    const height = 1 + d * (1 - k) + (mid - d) * k;
+    const x = x0 + c * sq;
+    for (let r = 0; r < Math.ceil(height); r++) {
+      const part = Math.min(1, height - r);
+      const top = r + 1 >= height;
+      const door = d === 0 && r < 2;
+      ctx.globalAlpha = door ? 0.35 + k * 0.65 : top ? 0.9 : 0.16 + r * 0.06;
+      ctx.fillStyle = door ? ACCENT : BONE;
+      ctx.fillRect(x, base - (r + part) * sq, sq - 1, part * sq - 1);
+    }
+  }
+  ctx.globalAlpha = 1;
+  ctx.font = `10px ${MONO}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = MUTE;
+  ctx.fillText(k > 0.5 ? 'o vale vira casa' : 'o vale', w / 2, h - 14);
+};
+
 /** Beemov: vendas caindo em tenants isolados: nada atravessa a parede */
 const tenants: Draw = (ctx, w, h, t) => {
   const names = ['adega', 'distribuidora', 'conveniência'];
@@ -381,4 +458,4 @@ const sonar: Draw = (ctx, w, h, t) => {
   ctx.textAlign = 'left';
 };
 
-export const previews: Record<Work['preview'], Draw> = { tenants, funnel, receipt, attendance, cashflow, budget, chess, lathe, sonar };
+export const previews: Record<Work['preview'], Draw> = { label, valley, tenants, funnel, receipt, attendance, cashflow, budget, chess, lathe, sonar };

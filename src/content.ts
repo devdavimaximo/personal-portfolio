@@ -1,6 +1,7 @@
 export const profile = {
   name: 'Davi Maximo Quoos',
   first: 'Davi',
+  company: { name: 'Davi Maximo Quoos LTDA', cnpj: '70.010.551/0001-11' },
   role: 'Desenvolvedor fullstack',
   focus: 'backend C# / .NET',
   email: 'devdavimaximo@gmail.com',
@@ -18,7 +19,7 @@ export const profile = {
 };
 
 export const hero = {
-  kicker: 'Backend C# · Fullstack',
+  kicker: 'Empresa de software · Backend C#',
   lines: ['Davi', 'Maximo', 'Quoos'],
   lede: 'Eu escrevo a parte do software que ninguém vê.',
   ledeAccent: 'E é ela que não pode cair.',
@@ -123,13 +124,60 @@ export type Work = {
   links?: WorkLink[];
   /** casos sem link: por que não estão públicos (aparece no caso e no filtro) */
   privacy?: string;
-  preview: 'tenants' | 'funnel' | 'receipt' | 'attendance' | 'cashflow' | 'budget' | 'chess' | 'lathe' | 'sonar';
+  /** pronto, mas ainda sem endereço público: troca o selo "privado" por "em breve" */
+  soon?: boolean;
+  preview: 'label' | 'valley' | 'tenants' | 'funnel' | 'receipt' | 'attendance' | 'cashflow' | 'budget' | 'chess' | 'lathe' | 'sonar';
 };
 
 export const works: Work[] = [
   {
-    id: 'beemov',
+    id: 'tarte-mezeria',
     index: '01',
+    route: 'GET /cases/tarte-mezeria',
+    name: 'Tarte Mezeria',
+    kind: 'Site + sistema de gestão para ateliê de doces finos',
+    year: '2026',
+    summary:
+      'O ateliê faz doces para casamentos, formaturas e eventos, e tudo era anotado à mão: da ficha técnica de um docinho à nota que o entregador leva com as caixas. Fui contratado para tirar essa rotina do papel, com um site novo e um sistema feito sob medida.',
+    points: [
+      'Ficha técnica digital, com rendimento, custo e margem de cada doce',
+      'Etiquetas de caixa, romaneio do entregador e ordem de produção saem impressos, em cupom térmico ou A4',
+      'Clientes, eventos e degustações em funil e calendário, com produção, estoque e financeiro ligados',
+      'Clean Architecture com mais de 1.700 testes automatizados',
+    ],
+    stack: ['.NET 10', 'ASP.NET Core', 'Clean Architecture', 'EF Core', 'PostgreSQL', 'React', 'TypeScript', 'Three.js', 'Docker'],
+    snippet: `Enumerable.Range(1, delivery.BoxCount)
+    .Select(number => Label(delivery, number)); // caixa X de Y`,
+    status: 'Projeto contratado · entrega por módulos',
+    privacy: 'Guarda receitas, clientes e financeiro do ateliê: o acesso é só da equipe. Mostro em call, com dados fictícios.',
+    preview: 'label',
+  },
+  {
+    id: 'ivales',
+    index: '02',
+    route: 'GET /cases/ivales',
+    name: 'iVales',
+    kind: 'Site + aplicativo próprio da Igreja dos Vales',
+    year: '2026',
+    summary:
+      'A Igreja dos Vales tem mais de 3.000 membros, com sede em Gravataí e outra em Porto Alegre. Fui convidado para a equipe criativa e desenvolvi sozinho, com as aprovações da equipe, o site novo e o aplicativo próprio que substitui o app terceirizado.',
+    points: [
+      'Site com busca de grupos por bairro no mapa, agenda com inscrição, mensagens e voluntariado',
+      'Aplicativo para iPhone e Android, com avisos, devocional, áudio das mensagens e modo líder',
+      'Painel da equipe, onde pedido de oração só abre para o time pastoral (LGPD)',
+      'Site e app na mesma API, com mais de 480 testes automatizados só no aplicativo',
+    ],
+    stack: ['.NET 10', 'ASP.NET Core', 'EF Core', 'PostgreSQL', 'React', 'React Native', 'Expo', 'TypeScript', 'WebGL', 'Docker'],
+    snippet: `/** Vive só na memória da página: não vai para o servidor. */
+export interface Ponto { cidade: string; quadro: Quadro }`,
+    status: 'Site e aplicativo prontos · em aprovação final',
+    privacy: 'Está pronto e passa pelos últimos detalhes de aprovação com a igreja. O endereço entra aqui no lançamento.',
+    soon: true,
+    preview: 'valley',
+  },
+  {
+    id: 'beemov',
+    index: '03',
     route: 'GET /cases/beemov',
     name: 'Beemov',
     kind: 'SaaS de ERP + PDV para o mercado de bebidas',
@@ -151,7 +199,7 @@ export const works: Work[] = [
   },
   {
     id: 'metup-crm',
-    index: '02',
+    index: '04',
     route: 'GET /cases/metup-crm',
     name: 'Metup CRM',
     kind: 'Sistema operacional comercial',
@@ -173,7 +221,7 @@ export const works: Work[] = [
   },
   {
     id: 'confraria',
-    index: '03',
+    index: '05',
     route: 'GET /cases/confraria',
     name: 'Confraria',
     kind: 'ERP + PDV sob medida para loja de bebidas',
@@ -195,7 +243,7 @@ export const works: Work[] = [
   },
   {
     id: 'sementinhas',
-    index: '04',
+    index: '06',
     route: 'GET /cases/sementinhas',
     name: 'Sementinhas',
     kind: 'Sistema de gestão para creche',
@@ -217,7 +265,7 @@ await auditLogger.LogAsync(db, nameof(Child), childId, AuditActions.ViewPickup, 
   },
   {
     id: 'financeiro',
-    index: '05',
+    index: '07',
     route: 'GET /cases/financeiro',
     name: 'Gestão Financeira',
     kind: 'Financeiro multiunidade para distribuidoras',
@@ -238,7 +286,7 @@ await auditLogger.LogAsync(db, nameof(Child), childId, AuditActions.ViewPickup, 
   },
   {
     id: 'wedding-planner',
-    index: '06',
+    index: '08',
     route: 'GET /cases/wedding-planner',
     name: 'Wedding Planner',
     kind: 'Calculadora de orçamento de casamento',
@@ -259,7 +307,7 @@ await auditLogger.LogAsync(db, nameof(Child), childId, AuditActions.ViewPickup, 
   },
   {
     id: 'xadrez',
-    index: '07',
+    index: '09',
     route: 'GET /cases/xadrez',
     name: 'Xadrez Console',
     kind: 'Motor de xadrez em C# no terminal',
@@ -281,7 +329,7 @@ await auditLogger.LogAsync(db, nameof(Child), childId, AuditActions.ViewPickup, 
   },
   {
     id: 'caulim',
-    index: '08',
+    index: '10',
     route: 'GET /cases/caulim',
     name: 'Caulim',
     kind: 'Ateliê de porcelana · experiência WebGL',
@@ -302,7 +350,7 @@ material.uniforms.uFire.value = progress;`,
   },
   {
     id: 'folego',
-    index: '09',
+    index: '11',
     route: 'GET /cases/folego',
     name: 'Fôlego',
     kind: 'Escola de apneia · scroll como profundidade',
@@ -330,6 +378,7 @@ export const source = `namespace Brasil.Dev;
 public sealed class Davi : IDeveloper
 {
     public string Nome => "Davi Maximo Quoos";
+    public string Empresa => "Davi Maximo Quoos LTDA";
     public Foco Foco => Foco.Backend | Foco.Arquitetura;
 
     public IReadOnlyList<string> Stack =>
@@ -359,8 +408,8 @@ export const caseFilters = [
   { id: 'linked', label: 'Com link', note: 'Abertos para visitar: no ar, públicos ou com código no GitHub.' },
   {
     id: 'production',
-    label: 'Em produção',
-    note: 'Rodam com dados reais de clientes: empresas, caixas, crianças. Por isso não têm link público; mostro tudo funcionando numa call.',
+    label: 'Sem link',
+    note: 'Sistemas com dados reais de clientes (empresas, caixas, crianças) ou projetos que ainda vão ganhar endereço. Mostro tudo funcionando numa call.',
   },
 ] as const;
 

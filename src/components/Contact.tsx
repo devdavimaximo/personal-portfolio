@@ -13,7 +13,7 @@ const HEAD = ['Vamos construir', 'algo que', 'não cai?'];
 
 export default function Contact() {
   const root = useRef<HTMLElement>(null);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<'email' | 'cnpj' | null>(null);
   useReveal(root);
 
   useGSAP(
@@ -106,13 +106,13 @@ export default function Contact() {
     { scope: root },
   );
 
-  const copy = async () => {
+  const copy = async (what: 'email' | 'cnpj') => {
     try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      await navigator.clipboard.writeText(what === 'email' ? profile.email : profile.company.cnpj);
+      setCopied(what);
+      window.setTimeout(() => setCopied(null), 1800);
     } catch {
-      window.location.href = `mailto:${profile.email}`;
+      if (what === 'email') window.location.href = `mailto:${profile.email}`;
     }
   };
 
@@ -176,6 +176,7 @@ export default function Contact() {
           <h3 className="path__title">
             Tem um sistema para <em>tirar do papel?</em>
           </h3>
+          <p className="path__company">Contrato e nota fiscal pela {profile.company.name}.</p>
           <a
             className="path__cta path__cta--accent"
             href={`https://wa.me/${profile.whatsapp}`}
@@ -197,9 +198,16 @@ export default function Contact() {
               </a>
             </li>
             <li>
-              <button type="button" onClick={copy} aria-live="polite" data-cursor="copiar">
-                <span>{copied ? 'Copiado ✓' : 'Copiar e-mail'}</span>
+              <button type="button" onClick={() => copy('email')} aria-live="polite" data-cursor="copiar">
+                <span>{copied === 'email' ? 'Copiado ✓' : 'Copiar e-mail'}</span>
                 <small>para colar onde preferir</small>
+                <i aria-hidden="true">⧉</i>
+              </button>
+            </li>
+            <li>
+              <button type="button" onClick={() => copy('cnpj')} aria-live="polite" data-cursor="copiar">
+                <span>{copied === 'cnpj' ? 'Copiado ✓' : 'CNPJ'}</span>
+                <small>{profile.company.cnpj}</small>
                 <i aria-hidden="true">⧉</i>
               </button>
             </li>
@@ -208,7 +216,9 @@ export default function Contact() {
       </div>
 
       <footer className="foot">
-        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <span>
+          © {new Date().getFullYear()} {profile.company.name} · CNPJ {profile.company.cnpj}
+        </span>
         <span className="foot__mid">React · Three.js · GSAP · e C# no coração</span>
         <button onClick={() => scrollToId('top')} data-cursor="subir">
           GET / <i aria-hidden="true">↑</i>

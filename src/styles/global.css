@@ -2382,6 +2382,13 @@ html.is-glitch body {
   color: var(--accent);
 }
 
+.path__company {
+  margin-top: -12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--bone-2);
+}
+
 .path__cta {
   display: grid;
   grid-template-columns: 1fr auto;
